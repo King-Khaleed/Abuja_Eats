@@ -1,0 +1,97 @@
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Phone, Mail, MapPin, Clock, Facebook, Twitter, Instagram } from "lucide-react";
+import Image from "next/image";
+
+export default function ContactPage() {
+  return (
+    <div>
+      <section className="relative h-[50vh] w-full flex items-center justify-center text-center text-white">
+        <Image 
+          src="https://placehold.co/1600x600.png" 
+          alt="Exterior of Abuja Eats restaurant" 
+          layout="fill" 
+          objectFit="cover" 
+          className="brightness-50"
+          data-ai-hint="restaurant exterior"
+        />
+        <div className="relative z-10 p-4">
+          <h1 className="text-5xl md:text-7xl font-bold font-headline">Get In Touch</h1>
+          <p className="mt-4 text-xl md:text-2xl font-body">We'd love to hear from you</p>
+        </div>
+      </section>
+
+      <section className="py-16 md:py-24">
+        <div className="container mx-auto px-4">
+          <div className="grid lg:grid-cols-3 gap-12">
+            <div className="lg:col-span-2">
+              <Card className="h-full">
+                <CardHeader>
+                  <CardTitle className="font-headline text-3xl">Our Location</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="aspect-[16/9] w-full rounded-lg overflow-hidden mt-4">
+                    <Image
+                      src="https://placehold.co/1200x675.png"
+                      alt="Map showing location of Abuja Eats"
+                      width={1200}
+                      height={675}
+                      className="w-full h-full object-cover"
+                      data-ai-hint="city map"
+                    />
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+            
+            <div className="space-y-8">
+              <Card>
+                <CardHeader>
+                  <CardTitle className="font-headline text-2xl">Contact Details</CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <div className="flex items-start gap-4">
+                    <MapPin className="h-6 w-6 text-primary mt-1" />
+                    <address className="not-italic text-muted-foreground">
+                      123 Adetokunbo Ademola Crescent<br />
+                      Wuse II, Abuja, Nigeria
+                    </address>
+                  </div>
+                  <div className="flex items-center gap-4">
+                    <Phone className="h-6 w-6 text-primary" />
+                    <a href="tel:+2348012345678" className="text-muted-foreground hover:text-primary">(+234) 801 234 5678</a>
+                  </div>
+                  <div className="flex items-center gap-4">
+                    <Mail className="h-6 w-6 text-primary" />
+                    <a href="mailto:info@abujaeats.com" className="text-muted-foreground hover:text-primary">info@abujaeats.com</a>
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card>
+                <CardHeader>
+                  <CardTitle className="font-headline text-2xl">Opening Hours</CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-2 text-muted-foreground">
+                    <div className="flex justify-between"><span>Monday - Friday</span> <span>12:00 PM - 10:00 PM</span></div>
+                    <div className="flex justify-between"><span>Saturday</span> <span>12:00 PM - 11:00 PM</span></div>
+                    <div className="flex justify-between"><span>Sunday</span> <span>2:00 PM - 9:00 PM</span></div>
+                </CardContent>
+              </Card>
+
+              <Card>
+                <CardHeader>
+                  <CardTitle className="font-headline text-2xl">Follow Us</CardTitle>
+                </CardHeader>
+                <CardContent className="flex space-x-6">
+                  <a href="#" aria-label="Facebook" className="text-muted-foreground hover:text-primary"><Facebook size={28} /></a>
+                  <a href="#" aria-label="Twitter" className="text-muted-foreground hover:text-primary"><Twitter size={28} /></a>
+                  <a href="#" aria-label="Instagram" className="text-muted-foreground hover:text-primary"><Instagram size={28} /></a>
+                </CardContent>
+              </Card>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}

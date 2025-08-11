@@ -85,7 +85,7 @@ export default function ReservationsPage() {
               <div className="flex items-center gap-4"><Utensils className="text-primary w-6 h-6" /><span>We cater to all dietary needs.</span></div>
           </div>
           <div className="relative aspect-video w-full mt-8 rounded-lg overflow-hidden shadow-lg">
-             <Image src="https://placehold.co/800x600.png" alt="A beautifully set table at Abuja Eats" layout="fill" objectFit="cover" data-ai-hint="restaurant table" />
+             <Image src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="A beautifully set table at Abuja Eats" layout="fill" objectFit="cover" data-ai-hint="restaurant table" />
           </div>
         </div>
         <div className="p-8 border rounded-lg shadow-lg bg-card">

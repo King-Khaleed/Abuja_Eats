@@ -7,7 +7,7 @@ export default function ContactPage() {
     <div>
       <section className="relative h-[50vh] w-full flex items-center justify-center text-center text-white">
         <Image 
-          src="https://placehold.co/1600x600.png" 
+          src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80" 
           alt="Exterior of Abuja Eats restaurant" 
           layout="fill" 
           objectFit="cover" 
@@ -31,7 +31,7 @@ export default function ContactPage() {
                 <CardContent>
                   <div className="aspect-[16/9] w-full rounded-lg overflow-hidden mt-4">
                     <Image
-                      src="https://placehold.co/1200x675.png"
+                      src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80"
                       alt="Map showing location of Abuja Eats"
                       width={1200}
                       height={675}

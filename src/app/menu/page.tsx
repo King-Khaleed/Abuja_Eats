@@ -13,22 +13,22 @@ import Image from 'next/image';
 
 const menuData = {
   appetizers: [
-    { name: 'Spring Rolls', price: 2500, spice: 'mild', vegetarian: true, glutenFree: false, image: 'https://placehold.co/600x400.png', aiHint: 'spring rolls' },
-    { name: 'Spicy Gizzard', price: 3500, spice: 'hot', vegetarian: false, glutenFree: true, image: 'https://placehold.co/600x400.png', aiHint: 'gizdodo food' },
+    { name: 'Spring Rolls', price: 2500, spice: 'mild', vegetarian: true, glutenFree: false, image: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80', aiHint: 'spring rolls' },
+    { name: 'Spicy Gizzard', price: 3500, spice: 'hot', vegetarian: false, glutenFree: true, image: 'https://images.unsplash.com/photo-1544025162-d76694265947?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80', aiHint: 'gizdodo food' },
   ],
   mains: [
-    { name: 'Jollof Rice with Chicken', price: 6000, spice: 'medium', vegetarian: false, glutenFree: true, image: 'https://placehold.co/600x400.png', aiHint: 'jollof rice chicken' },
-    { name: 'Egusi Soup with Pounded Yam', price: 7500, spice: 'medium', vegetarian: false, glutenFree: true, image: 'https://placehold.co/600x400.png', aiHint: 'egusi pounded yam' },
-    { name: 'Vegetable Soup (Efo Riro)', price: 7000, spice: 'medium', vegetarian: true, glutenFree: true, image: 'https://placehold.co/600x400.png', aiHint: 'efo riro' },
-    { name: 'Fried Rice with Turkey', price: 6500, spice: 'mild', vegetarian: false, glutenFree: true, image: 'https://placehold.co/600x400.png', aiHint: 'fried rice' },
+    { name: 'Jollof Rice with Chicken', price: 6000, spice: 'medium', vegetarian: false, glutenFree: true, image: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80', aiHint: 'jollof rice chicken' },
+    { name: 'Egusi Soup with Pounded Yam', price: 7500, spice: 'medium', vegetarian: false, glutenFree: true, image: 'https://images.unsplash.com/photo-1604329760661-e71dc83f8f26?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80', aiHint: 'egusi pounded yam' },
+    { name: 'Vegetable Soup (Efo Riro)', price: 7000, spice: 'medium', vegetarian: true, glutenFree: true, image: 'https://images.unsplash.com/photo-1562967914-608f82629710?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80', aiHint: 'efo riro' },
+    { name: 'Fried Rice with Turkey', price: 6500, spice: 'mild', vegetarian: false, glutenFree: true, image: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80', aiHint: 'fried rice' },
   ],
   sides: [
-    { name: 'Pounded Yam', price: 1500, spice: 'mild', vegetarian: true, glutenFree: true, image: 'https://placehold.co/600x400.png', aiHint: 'pounded yam' },
-    { name: 'Dodo (Fried Plantain)', price: 1500, spice: 'mild', vegetarian: true, glutenFree: true, image: 'https://placehold.co/600x400.png', aiHint: 'fried plantain' },
+    { name: 'Pounded Yam', price: 1500, spice: 'mild', vegetarian: true, glutenFree: true, image: 'https://images.unsplash.com/photo-1596797038530-2c107229654b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80', aiHint: 'pounded yam' },
+    { name: 'Dodo (Fried Plantain)', price: 1500, spice: 'mild', vegetarian: true, glutenFree: true, image: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80', aiHint: 'fried plantain' },
   ],
   drinks: [
-    { name: 'Zobo (Hibiscus Tea)', price: 1000, spice: 'mild', vegetarian: true, glutenFree: true, image: 'https://placehold.co/600x400.png', aiHint: 'zobo drink' },
-    { name: 'Chapman', price: 1500, spice: 'mild', vegetarian: true, glutenFree: true, image: 'https://placehold.co/600x400.png', aiHint: 'chapman drink' },
+    { name: 'Zobo (Hibiscus Tea)', price: 1000, spice: 'mild', vegetarian: true, glutenFree: true, image: 'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80', aiHint: 'zobo drink' },
+    { name: 'Chapman', price: 1500, spice: 'mild', vegetarian: true, glutenFree: true, image: 'https://images.unsplash.com/photo-1599599810769-bcde5a160d32?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80', aiHint: 'chapman drink' },
   ],
 };
 

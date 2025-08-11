@@ -7,14 +7,14 @@ const chefs = [
     name: 'Chef Adanna',
     role: 'Executive Chef',
     bio: 'With over 20 years of experience, Chef Adanna is the heart of our kitchen, bringing family recipes to life with a modern twist.',
-    image: 'https://placehold.co/400x400.png',
+    image: 'https://images.unsplash.com/photo-1566554273541-37a9ca77b91d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80',
     aiHint: 'smiling woman chef'
   },
   {
     name: 'Chef Emeka',
     role: 'Grill Master',
     bio: 'The king of Suya and all things grilled. Chef Emeka\'s secret spice blend has been passed down for generations.',
-    image: 'https://placehold.co/400x400.png',
+    image: 'https://images.unsplash.com/photo-1582750433449-648ed127bb54?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80',
     aiHint: 'smiling man chef'
   },
 ];
@@ -25,7 +25,7 @@ export default function AboutPage() {
       {/* Hero Section */}
       <section className="relative h-[50vh] w-full flex items-center justify-center text-center text-white">
         <Image 
-          src="https://placehold.co/1600x600.png" 
+          src="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80" 
           alt="Nigerian spices and ingredients" 
           layout="fill" 
           objectFit="cover" 
@@ -54,7 +54,7 @@ export default function AboutPage() {
               </div>
             </div>
             <div className="order-1 md:order-2">
-              <Image src="https://placehold.co/800x1000.png" alt="A family cooking together" width={800} height={1000} className="rounded-lg shadow-xl" data-ai-hint="family cooking" />
+              <Image src="https://images.unsplash.com/photo-1599599810769-bcde5a160d32?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="A family cooking together" width={800} height={1000} className="rounded-lg shadow-xl" data-ai-hint="family cooking" />
             </div>
           </div>
         </div>
@@ -69,7 +69,7 @@ export default function AboutPage() {
               <Card key={chef.name} className="text-center p-6 border-2 border-transparent hover:border-primary transition-all duration-300">
                 <CardHeader className="p-0">
                   <Avatar className="w-32 h-32 mx-auto mb-4 border-4 border-primary">
-                    <AvatarImage src={chef.image} alt={chef.name} data-ai-hint={chef.aiHint} />
+                    <AvatarImage src={chef.image} alt="Nigerian Chef Portrait" data-ai-hint={chef.aiHint} />
                     <AvatarFallback>{chef.name.charAt(0)}</AvatarFallback>
                   </Avatar>
                   <CardTitle className="font-headline text-2xl">{chef.name}</CardTitle>

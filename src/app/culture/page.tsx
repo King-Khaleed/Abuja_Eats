@@ -27,10 +27,10 @@ const glossaryItems = [
 ];
 
 const regions = [
-  { name: 'Northern Cuisine', description: 'Characterized by grains like millet and sorghum, and a famous spicy meat skewer called Suya.', image: 'https://placehold.co/600x400.png', aiHint: 'tuwo shinkafa' },
-  { name: 'Western Cuisine (Yoruba)', description: 'Known for its elaborate and spicy soups, stews, and the use of palm oil.', image: 'https://placehold.co/600x400.png', aiHint: 'amala dudu' },
-  { name: 'Eastern Cuisine (Igbo)', description: 'Features a lot of vegetable soups, and starchy dishes like fufu and pounded yam.', image: 'https://placehold.co/600x400.png', aiHint: 'oha soup' },
-  { name: 'Southern Cuisine (Niger Delta)', description: 'Rich in seafood, with unique spices and flavors from the riverine areas.', image: 'https://placehold.co/600x400.png', aiHint: 'banga soup' },
+  { name: 'Northern Cuisine', description: 'Characterized by grains like millet and sorghum, and a famous spicy meat skewer called Suya.', image: 'https://images.unsplash.com/photo-1544025162-d76694265947?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80', aiHint: 'tuwo shinkafa' },
+  { name: 'Western Cuisine (Yoruba)', description: 'Known for its elaborate and spicy soups, stews, and the use of palm oil.', image: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80', aiHint: 'amala dudu' },
+  { name: 'Eastern Cuisine (Igbo)', description: 'Features a lot of vegetable soups, and starchy dishes like fufu and pounded yam.', image: 'https://images.unsplash.com/photo-1604329760661-e71dc83f8f26?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80', aiHint: 'oha soup' },
+  { name: 'Southern Cuisine (Niger Delta)', description: 'Rich in seafood, with unique spices and flavors from the riverine areas.', image: 'https://images.unsplash.com/photo-1562967914-608f82629710?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80', aiHint: 'banga soup' },
 ];
 
 export default function CulturePage() {
@@ -38,7 +38,7 @@ export default function CulturePage() {
     <div className="bg-background">
       <section className="relative h-[50vh] w-full flex items-center justify-center text-center text-white">
         <Image 
-          src="https://placehold.co/1600x600.png" 
+          src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80" 
           alt="A vibrant Nigerian market scene" 
           layout="fill" 
           objectFit="cover" 

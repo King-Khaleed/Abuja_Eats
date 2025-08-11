@@ -1,7 +1,16 @@
+"use client";
+
 import { Utensils, Facebook, Twitter, Instagram } from "lucide-react";
 import Link from "next/link";
+import { useEffect, useState } from "react";
 
 export function Footer() {
+  const [year, setYear] = useState(new Date().getFullYear());
+
+  useEffect(() => {
+    setYear(new Date().getFullYear());
+  }, []);
+
   return (
     <footer className="bg-muted/50">
       <div className="container mx-auto px-4 py-12">
@@ -45,7 +54,7 @@ export function Footer() {
           </div>
         </div>
         <div className="mt-12 border-t pt-8 text-center text-muted-foreground">
-          <p>&copy; {new Date().getFullYear()} ABUJA EATS. All Rights Reserved.</p>
+          <p>&copy; {year} ABUJA EATS. All Rights Reserved.</p>
         </div>
       </div>
     </footer>

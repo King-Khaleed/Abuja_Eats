@@ -5,8 +5,11 @@ import { Footer } from '@/components/footer';
 import { Toaster } from "@/components/ui/toaster"
 
 export const metadata: Metadata = {
-  title: 'ABUJA EATS',
-  description: 'Savor the Soul of Nigeria',
+  title: 'Abuja Eats - Authentic Nigerian Cuisine',
+  description: 'Discover the finest Nigerian dishes in Abuja. Interactive menu, cultural stories, and authentic flavors.',
+  icons: {
+    icon: "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍲</text></svg>",
+  },
 };
 
 export default function RootLayout({

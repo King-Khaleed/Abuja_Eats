@@ -13,22 +13,22 @@ import Image from 'next/image';
 
 const menuData = {
   appetizers: [
-    { name: 'Spring Rolls', price: 2500, spice: 'mild', vegetarian: true, glutenFree: false, image: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80', aiHint: 'spring rolls' },
+    { name: 'Spring Rolls', price: 2500, spice: 'mild', vegetarian: true, glutenFree: false, image: 'https://images.unsplash.com/photo-1563245372-f21724e3856d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80', aiHint: 'nigerian spring rolls' },
     { name: 'Spicy Gizzard', price: 3500, spice: 'hot', vegetarian: false, glutenFree: true, image: 'https://images.unsplash.com/photo-1544025162-d76694265947?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80', aiHint: 'gizdodo food' },
   ],
   mains: [
     { name: 'Jollof Rice with Chicken', price: 6000, spice: 'medium', vegetarian: false, glutenFree: true, image: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80', aiHint: 'jollof rice chicken' },
     { name: 'Egusi Soup with Pounded Yam', price: 7500, spice: 'medium', vegetarian: false, glutenFree: true, image: 'https://images.unsplash.com/photo-1604329760661-e71dc83f8f26?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80', aiHint: 'egusi pounded yam' },
     { name: 'Vegetable Soup (Efo Riro)', price: 7000, spice: 'medium', vegetarian: true, glutenFree: true, image: 'https://images.unsplash.com/photo-1562967914-608f82629710?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80', aiHint: 'efo riro' },
-    { name: 'Fried Rice with Turkey', price: 6500, spice: 'mild', vegetarian: false, glutenFree: true, image: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80', aiHint: 'fried rice' },
+    { name: 'Fried Rice with Turkey', price: 6500, spice: 'mild', vegetarian: false, glutenFree: true, image: 'https://images.unsplash.com/photo-1603133872878-684f208fb84b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80', aiHint: 'nigerian fried rice' },
   ],
   sides: [
     { name: 'Pounded Yam', price: 1500, spice: 'mild', vegetarian: true, glutenFree: true, image: 'https://images.unsplash.com/photo-1596797038530-2c107229654b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80', aiHint: 'pounded yam' },
     { name: 'Dodo (Fried Plantain)', price: 1500, spice: 'mild', vegetarian: true, glutenFree: true, image: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80', aiHint: 'fried plantain' },
   ],
   drinks: [
-    { name: 'Zobo (Hibiscus Tea)', price: 1000, spice: 'mild', vegetarian: true, glutenFree: true, image: 'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80', aiHint: 'zobo drink' },
-    { name: 'Chapman', price: 1500, spice: 'mild', vegetarian: true, glutenFree: true, image: 'https://images.unsplash.com/photo-1599599810769-bcde5a160d32?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80', aiHint: 'chapman drink' },
+    { name: 'Zobo (Hibiscus Tea)', price: 1000, spice: 'mild', vegetarian: true, glutenFree: true, image: 'https://images.unsplash.com/photo-1594736797933-d0800fcb6c4c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80', aiHint: 'zobo drink' },
+    { name: 'Chapman', price: 1500, spice: 'mild', vegetarian: true, glutenFree: true, image: 'https://images.unsplash.com/photo-1544145945-f90425340c7e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80', aiHint: 'chapman drink' },
   ],
 };
 
@@ -42,7 +42,9 @@ export default function MenuPage() {
   const [combo, setCombo] = useState({ main: '', side: '', drink: '' });
 
   const filteredItems = useMemo(() => {
-    return menuData[activeTab].filter(item => {
+    // When the tab changes, we need to filter the items for that tab
+    const itemsToFilter = menuData[activeTab] || [];
+    return itemsToFilter.filter(item => {
       const spiceMatch = spiceLevel === 'all' || item.spice === spiceLevel;
       const vegetarianMatch = !dietary.vegetarian || item.vegetarian;
       const glutenFreeMatch = !dietary.glutenFree || item.glutenFree;
@@ -107,8 +109,13 @@ export default function MenuPage() {
             
             {allCategories.map(category => (
               <TabsContent key={category} value={category}>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-8">
-                  {filteredItems.map(item => (
+                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-8">
+                  {(menuData[category] || []).filter(item => {
+                      const spiceMatch = spiceLevel === 'all' || item.spice === spiceLevel;
+                      const vegetarianMatch = !dietary.vegetarian || item.vegetarian;
+                      const glutenFreeMatch = !dietary.glutenFree || item.glutenFree;
+                      return spiceMatch && vegetarianMatch && glutenFreeMatch;
+                    }).map(item => (
                     <Card key={item.name} className="overflow-hidden flex flex-col group transform transition-transform duration-300 hover:scale-105 hover:shadow-xl">
                       <Image src={item.image} alt={item.name} width={600} height={400} className="w-full h-56 object-cover" data-ai-hint={item.aiHint} />
                       <CardHeader>

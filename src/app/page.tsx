@@ -9,21 +9,21 @@ const featuredDishes = [
     name: 'Jollof Rice',
     description: 'The heart of every celebration, our Jollof is slow-cooked to smoky perfection.',
     image: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
-    alt: 'Nigerian Jollof Rice',
+    aiHint: 'Nigerian Jollof Rice',
     price: 'from ₦5,000'
   },
   {
     name: 'Egusi Soup',
     description: 'A rich and savory soup made with ground melon seeds, spinach, and assorted meats.',
     image: 'https://images.unsplash.com/photo-1604329760661-e71dc83f8f26?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
-    alt: 'Nigerian Egusi Soup',
+    aiHint: 'Nigerian Egusi Soup',
     price: 'from ₦7,500'
   },
   {
     name: 'Suya',
     description: 'Spicy skewered meat, grilled over an open flame. A true taste of Nigerian street food.',
     image: 'https://images.unsplash.com/photo-1544025162-d76694265947?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
-    alt: 'Nigerian Suya Skewers',
+    aiHint: 'Nigerian Suya Skewers',
     price: 'from ₦3,500'
   }
 ];
@@ -35,7 +35,7 @@ export default function Home() {
       <section className="relative h-[60vh] md:h-[80vh] w-full flex items-center justify-center text-center text-white">
         <Image 
           src="https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" 
-          alt="Nigerian Jollof Rice" 
+          alt="Nigerian Jollof Rice Hero Background" 
           layout="fill" 
           objectFit="cover" 
           className="brightness-50"
@@ -90,7 +90,7 @@ export default function Home() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {featuredDishes.map((dish) => (
               <Card key={dish.name} className="overflow-hidden flex flex-col group transform transition-transform duration-300 hover:scale-105 hover:shadow-xl">
-                <Image src={dish.image} alt={dish.alt} width={600} height={400} className="w-full h-56 object-cover" />
+                <Image src={dish.image} alt={dish.aiHint} width={600} height={400} className="w-full h-56 object-cover" />
                 <CardHeader>
                   <CardTitle className="font-headline">{dish.name}</CardTitle>
                   <CardDescription className="text-lg font-semibold text-primary">{dish.price}</CardDescription>

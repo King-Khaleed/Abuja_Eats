@@ -29,15 +29,17 @@ export default function ContactPage() {
                   <CardTitle className="font-headline text-3xl">Our Location</CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <div className="aspect-[16/9] w-full rounded-lg overflow-hidden mt-4">
-                    <Image
-                      src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80"
-                      alt="Map showing location of Abuja Eats"
-                      width={1200}
-                      height={675}
-                      className="w-full h-full object-cover"
-                      data-ai-hint="city map"
-                    />
+                  <div className="w-full h-96 md:h-[500px] rounded-lg overflow-hidden mt-4">
+                    <iframe 
+                      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d126254.17238273157!2d7.394310500000001!3d9.0579!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x104e0baf7da48d0d%3A0x99a8fe4168c50bc8!2sAbuja%2C%20Federal%20Capital%20Territory%2C%20Nigeria!5e0!3m2!1sen!2sus!4v1627834567890!5m2!1sen!2sus" 
+                      width="100%" 
+                      height="100%" 
+                      style={{ border: 0 }} 
+                      allowFullScreen={true}
+                      loading="lazy" 
+                      referrerPolicy="no-referrer-when-downgrade"
+                      title="Abuja Eats Location">
+                    </iframe>
                   </div>
                 </CardContent>
               </Card>

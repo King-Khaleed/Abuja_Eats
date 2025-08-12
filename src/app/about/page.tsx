@@ -7,15 +7,15 @@ const chefs = [
     name: 'Chef Adanna',
     role: 'Executive Chef',
     bio: 'With over 20 years of experience, Chef Adanna is the heart of our kitchen, bringing family recipes to life with a modern twist.',
-    image: 'https://images.unsplash.com/photo-1566554273541-37a9ca77b91d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80',
-    aiHint: 'smiling woman chef'
+    image: 'https://images.unsplash.com/photo-1594824863725-3b9d82c96a8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80',
+    aiHint: 'black african female chef'
   },
   {
     name: 'Chef Emeka',
     role: 'Grill Master',
     bio: 'The king of Suya and all things grilled. Chef Emeka\'s secret spice blend has been passed down for generations.',
-    image: 'https://images.unsplash.com/photo-1582750433449-648ed127bb54?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80',
-    aiHint: 'smiling man chef'
+    image: 'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80',
+    aiHint: 'black african male chef'
   },
 ];
 
@@ -69,7 +69,7 @@ export default function AboutPage() {
               <Card key={chef.name} className="text-center p-6 border-2 border-transparent hover:border-primary transition-all duration-300">
                 <CardHeader className="p-0">
                   <Avatar className="w-32 h-32 mx-auto mb-4 border-4 border-primary">
-                    <AvatarImage src={chef.image} alt="Nigerian Chef Portrait" data-ai-hint={chef.aiHint} />
+                    <AvatarImage src={chef.image} alt={chef.name} data-ai-hint={chef.aiHint} />
                     <AvatarFallback>{chef.name.charAt(0)}</AvatarFallback>
                   </Avatar>
                   <CardTitle className="font-headline text-2xl">{chef.name}</CardTitle>

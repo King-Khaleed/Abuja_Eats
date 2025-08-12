@@ -91,7 +91,7 @@ export default function Home() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {featuredDishes.map((dish) => (
               <Card key={dish.name} className="overflow-hidden flex flex-col group transform transition-transform duration-300 hover:scale-105 hover:shadow-xl">
-                <Image src={dish.image} alt={dish.aiHint} width={600} height={400} className="w-full h-56 object-cover" />
+                <Image src={dish.image} alt={dish.name} width={600} height={400} className="w-full h-56 object-cover" data-ai-hint={dish.aiHint} />
                 <CardHeader>
                   <CardTitle className="font-headline">{dish.name}</CardTitle>
                   <CardDescription className="text-lg font-semibold text-primary">{dish.price}</CardDescription>

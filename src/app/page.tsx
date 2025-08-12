@@ -1,4 +1,3 @@
-
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Utensils, Star, BookOpen } from 'lucide-react';
@@ -34,13 +33,10 @@ export default function Home() {
     <div className="flex flex-col">
       {/* Hero Section */}
       <section className="relative h-[60vh] md:h-[80vh] w-full flex items-center justify-center text-center text-white">
-        <Image 
-          src="https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" 
+        <img 
+          src="https://images.pexels.com/photos/4551832/pexels-photo-4551832.jpeg?auto=compress&cs=tinysrgb&w=1920&h=1280&fit=crop" 
           alt="Nigerian Jollof Rice Hero Background" 
-          fill
-          style={{objectFit: 'cover'}}
-          className="brightness-50"
-          data-ai-hint="nigerian food"
+          className="absolute inset-0 w-full h-full object-cover brightness-50"
         />
         <div className="relative z-10 p-4">
           <h1 className="text-5xl md:text-7xl font-bold font-headline text-primary-foreground">ABUJA EATS</h1>

@@ -7,7 +7,7 @@ const chefs = [
     name: 'Chef Adanna',
     role: 'Executive Chef',
     bio: 'With over 20 years of experience, Chef Adanna is the heart of our kitchen, bringing family recipes to life with a modern twist.',
-    image: 'https://images.unsplash.com/photo-1594824863725-3b9d82c96a8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80',
+    image: 'https://images.pexels.com/photos/6646991/pexels-photo-6646991.jpeg?auto=compress&cs=tinysrgb&w=400&h=400&fit=crop',
     aiHint: 'black african female chef'
   },
   {
@@ -70,7 +70,7 @@ export default function AboutPage() {
                 <CardHeader className="p-0">
                   <Avatar className="w-32 h-32 mx-auto mb-4 border-4 border-primary">
                     <AvatarImage src={chef.image} alt={chef.name} data-ai-hint={chef.aiHint} />
-                    <AvatarFallback>{chef.name.charAt(0)}</AvatarFallback>
+                    <AvatarFallback>{chef.name.split(' ')[1].charAt(0)}</AvatarFallback>
                   </Avatar>
                   <CardTitle className="font-headline text-2xl">{chef.name}</CardTitle>
                   <p className="text-primary font-semibold">{chef.role}</p>

@@ -1,3 +1,4 @@
+
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Utensils, Star, BookOpen } from 'lucide-react';
@@ -36,8 +37,8 @@ export default function Home() {
         <Image 
           src="https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" 
           alt="Nigerian Jollof Rice Hero Background" 
-          layout="fill" 
-          objectFit="cover" 
+          fill
+          style={{objectFit: 'cover'}}
           className="brightness-50"
           data-ai-hint="nigerian food"
         />

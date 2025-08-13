@@ -28,6 +28,7 @@ export function Footer() {
               <li><Link href="/menu" className="text-muted-foreground hover:text-primary transition-colors">Menu</Link></li>
               <li><Link href="/reservations" className="text-muted-foreground hover:text-primary transition-colors">Reservations</Link></li>
               <li><Link href="/about" className="text-muted-foreground hover:text-primary transition-colors">Our Story</Link></li>
+               <li><Link href="/culture" className="text-muted-foreground hover:text-primary transition-colors">Culture</Link></li>
               <li><Link href="/contact" className="text-muted-foreground hover:text-primary transition-colors">Contact</Link></li>
             </ul>
           </div>
@@ -47,9 +48,9 @@ export function Footer() {
           <div>
             <h3 className="font-headline font-semibold text-lg mb-4">Follow Us</h3>
             <div className="flex space-x-4">
-              <a href="#" className="text-muted-foreground hover:text-primary transition-colors"><Facebook /></a>
-              <a href="#" className="text-muted-foreground hover:text-primary transition-colors"><Twitter /></a>
-              <a href="#" className="text-muted-foreground hover:text-primary transition-colors"><Instagram /></a>
+              <a href="#" aria-label="Facebook" className="text-muted-foreground hover:text-primary transition-colors"><Facebook /></a>
+              <a href="#" aria-label="Twitter" className="text-muted-foreground hover:text-primary transition-colors"><Twitter /></a>
+              <a href="#" aria-label="Instagram" className="text-muted-foreground hover:text-primary transition-colors"><Instagram /></a>
             </div>
           </div>
         </div>

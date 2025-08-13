@@ -33,15 +33,18 @@ export default function Home() {
     <div className="flex flex-col">
       {/* Hero Section */}
       <section className="relative h-[60vh] md:h-[80vh] w-full flex items-center justify-center text-center text-white">
-        <img 
+        <Image 
           src="https://images.pexels.com/photos/4551832/pexels-photo-4551832.jpeg?auto=compress&cs=tinysrgb&w=1920&h=1280&fit=crop" 
           alt="Nigerian Jollof Rice Hero Background" 
-          className="absolute inset-0 w-full h-full object-cover brightness-50"
+          layout="fill"
+          objectFit="cover"
+          className="brightness-50"
+          priority
         />
         <div className="relative z-10 p-4">
           <h1 className="text-5xl md:text-7xl font-bold font-headline text-primary-foreground">ABUJA EATS</h1>
           <p className="mt-4 text-xl md:text-2xl font-body text-primary-foreground/90">Savor the Soul of Nigeria</p>
-          <Button asChild size="lg" className="mt-8 bg-accent text-accent-foreground hover:bg-accent/90">
+          <Button asChild size="lg" className="mt-8 bg-accent text-accent-foreground hover:bg-accent/90 transform transition-transform duration-300 hover:scale-105">
             <Link href="/menu">Explore Our Menu</Link>
           </Button>
         </div>
@@ -96,7 +99,7 @@ export default function Home() {
                   <p className="text-muted-foreground">{dish.description}</p>
                 </CardContent>
                 <CardFooter>
-                   <Button asChild variant="link" className="p-0 h-auto">
+                   <Button asChild variant="link" className="p-0 h-auto text-primary/80 group-hover:text-primary transition-colors">
                     <Link href="/menu">View in menu &rarr;</Link>
                   </Button>
                 </CardFooter>
@@ -118,7 +121,7 @@ export default function Home() {
               <p className="text-lg text-muted-foreground mb-6">
                 Abuja Eats started in a small kitchen with a big dream: to share the vibrant, diverse, and delicious flavors of Nigeria with the world. Every dish we serve is a piece of our heritage, crafted with the same passion and care as our grandmother taught us.
               </p>
-              <Button asChild size="lg">
+              <Button asChild size="lg" className="transform transition-transform duration-300 hover:scale-105">
                 <Link href="/about">Read Our Story</Link>
               </Button>
             </div>
@@ -133,7 +136,7 @@ export default function Home() {
           <p className="max-w-2xl mx-auto text-lg text-secondary-foreground/80 mb-8">
             Ready to embark on a culinary adventure? Book your table today and let us transport you to the heart of Nigeria.
           </p>
-          <Button asChild size="lg" variant="outline" className="bg-secondary-foreground text-secondary hover:bg-secondary-foreground/90">
+          <Button asChild size="lg" variant="outline" className="bg-secondary-foreground text-secondary hover:bg-secondary-foreground/90 transform transition-transform duration-300 hover:scale-105">
             <Link href="/reservations">Make a Reservation</Link>
           </Button>
         </div>

@@ -4,7 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { format } from "date-fns";
-import { Calendar as CalendarIcon, Clock, Users, Gift, Utensils } from "lucide-react";
+import { Calendar as CalendarIcon, Clock, Users, Gift, Utensils, Loader2 } from "lucide-react";
 import Image from "next/image";
 
 import { cn } from "@/lib/utils";
@@ -48,6 +48,7 @@ export default function ReservationsPage() {
       email: "",
       phone: "",
       partySize: "2",
+      occasion: "None",
       notes: "",
     },
   });
@@ -60,7 +61,16 @@ export default function ReservationsPage() {
         title: "Reservation Request Sent!",
         description: "Thank you! We've received your request and will confirm via email shortly.",
       });
-      form.reset();
+      form.reset({
+        name: "",
+        email: "",
+        phone: "",
+        partySize: "2",
+        occasion: "None",
+        notes: "",
+        date: undefined,
+        time: undefined,
+      });
     } else {
       toast({
         variant: "destructive",
@@ -85,7 +95,7 @@ export default function ReservationsPage() {
               <div className="flex items-center gap-4"><Utensils className="text-primary w-6 h-6" /><span>We cater to all dietary needs.</span></div>
           </div>
           <div className="relative aspect-video w-full mt-8 rounded-lg overflow-hidden shadow-lg">
-             <Image src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="A beautifully set table at Abuja Eats" layout="fill" objectFit="cover" data-ai-hint="restaurant table" />
+             <Image src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="A beautifully set table at Abuja Eats" layout="fill" objectFit="cover" data-ai-hint="restaurant table setting" />
           </div>
         </div>
         <div className="p-8 border rounded-lg shadow-lg bg-card">
@@ -118,21 +128,21 @@ export default function ReservationsPage() {
                     <Popover>
                       <PopoverTrigger asChild>
                         <FormControl>
-                          <Button variant={"outline"} className={cn("pl-3 text-left font-normal", !field.value && "text-muted-foreground")}>
+                          <Button variant={"outline"} className={cn("pl-3 text-left font-normal justify-start", !field.value && "text-muted-foreground")}>
+                            <CalendarIcon className="mr-2 h-4 w-4" />
                             {field.value ? format(field.value, "PPP") : <span>Pick a date</span>}
-                            <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
                           </Button>
                         </FormControl>
                       </PopoverTrigger>
                       <PopoverContent className="w-auto p-0" align="start">
-                        <Calendar mode="single" selected={field.value} onSelect={field.onChange} disabled={(date) => date < new Date() || date > new Date(new Date().setFullYear(new Date().getFullYear() + 1))} initialFocus />
+                        <Calendar mode="single" selected={field.value} onSelect={field.onChange} disabled={(date) => date < new Date(new Date().setHours(0,0,0,0)) || date > new Date(new Date().setFullYear(new Date().getFullYear() + 1))} initialFocus />
                       </PopoverContent>
                     </Popover>
                   <FormMessage /></FormItem>
                 )} />
                 <FormField control={form.control} name="time" render={({ field }) => (
                   <FormItem><FormLabel>Time</FormLabel>
-                    <Select onValueChange={field.onChange} defaultValue={field.value}>
+                    <Select onValueChange={field.onChange} value={field.value}>
                       <FormControl><SelectTrigger><Clock className="mr-2 h-4 w-4" /><SelectValue placeholder="Select a time" /></SelectTrigger></FormControl>
                       <SelectContent>
                         {['12:00 PM', '1:00 PM', '2:00 PM', '6:00 PM', '7:00 PM', '8:00 PM', '9:00 PM'].map(time => <SelectItem key={time} value={time}>{time}</SelectItem>)}
@@ -159,8 +169,8 @@ export default function ReservationsPage() {
                 <FormItem><FormLabel>Notes (Optional)</FormLabel><FormControl><Textarea placeholder="Any allergies, dietary restrictions, or special requests?" {...field} /></FormControl>
                 <FormDescription>We'll do our best to accommodate your needs.</FormDescription><FormMessage /></FormItem>
               )} />
-              <Button type="submit" size="lg" className="w-full" disabled={form.formState.isSubmitting}>
-                {form.formState.isSubmitting ? "Sending Request..." : "Request Reservation"}
+              <Button type="submit" size="lg" className="w-full transform transition-transform duration-300 hover:scale-105" disabled={form.formState.isSubmitting}>
+                {form.formState.isSubmitting ? <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Sending Request...</> : "Request Reservation"}
               </Button>
             </form>
           </Form>
